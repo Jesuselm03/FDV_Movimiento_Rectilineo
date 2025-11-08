@@ -5,7 +5,7 @@ Este proyecto explora los fundamentos del movimiento 3D en Unity. El objetivo es
 
 El personaje principal utilizado para las pruebas es un modelo de Espartano, y el objetivo es un objeto genérico.
 
-_(Aquí iría img1: Se muestra el setup del espartano sobre un plano vacío en la escena.)_
+<img width="987" height="501" alt="img1" src="https://github.com/user-attachments/assets/1cb98430-b26d-467d-a156-27ed9611e6a9" />
 
 ## Tarea 1: Movimiento Básico con `Translate`
 
@@ -15,11 +15,11 @@ Se comprobó que si `Translate` se usa en `Start()`, el objeto se mueve una sola
 
 También se experimentó con el apartado (e) del ejercicio: duplicar la magnitud del vector.
 
-_(Aquí iría gif1: Se muestra el resultado en ejecución de los valores del apartado e del primer ejercicio sin duplicar.)_
+![gif1](https://github.com/user-attachments/assets/be6410c3-81ec-43d3-a607-788ef246e4c0)
 
 Al duplicar los valores del vector, el movimiento se vuelve el doble de rápido, demostrando que este método no es consistente, ya que la velocidad depende de la "magnitud" (longitud) del vector.
 
-_(Aquí iría gif2: Lo mismo que en el gif1, pero con los valores duplicados.)_
+![gif2](https://github.com/user-attachments/assets/9c41f1b8-da8e-4ab4-8c92-854b10f4911d)
 
 ## Tarea 2: Movimiento Consistente y Normalizado
 
@@ -33,8 +33,7 @@ El script se modificó para que el movimiento siga la fórmula: `direccion.norma
     
 3.  **`Time.deltaTime`**: Asegura que el movimiento sea suave e independiente de los fotogramas por segundo.
     
-
-_(Aquí iría gif3: Se muestra el movimiento logrado al final del ejercicio 2 en ejecución.)_
+![gif3](https://github.com/user-attachments/assets/7358e697-9330-4b9d-87eb-0a594d9b5c9c)
 
 ## Tarea 3: Mover Hacia un Objetivo Real
 
@@ -42,13 +41,13 @@ En esta tarea, en lugar de moverse en una dirección fija, el personaje (Esparta
 
 Para ello, el script debe girar para encarar al objetivo (`LookAt`) y luego calcular la dirección (`direccion = objetivo.position - transform.position`) para moverse hacia él.
 
-_(Aquí iría gif4: Se muestra en ejecución el primer script de llegar a un objetivo.)_
+![gif4](https://github.com/user-attachments/assets/e4aa0560-8849-43f2-9a36-5716630a1e8e)
 
 ## Tarea 4: Depuración con `Debug.DrawRay`
 
 Para verificar que el cálculo de la dirección era correcto, se añadió la función `Debug.DrawRay`. Esto dibuja una línea roja visible en la vista de "Scene" que va desde el personaje hasta el objetivo, confirmando que el vector de dirección es el correcto.
 
-_(Aquí iría gif5: lo mismo que el cuatro pero con el debugdrawray.)_
+![gif5](https://github.com/user-attachments/assets/2b656db0-8d42-4e76-b5af-0bb6ee7f7562)
 
 ## Tarea 5: Persecución de Objetivo Móvil
 
@@ -56,7 +55,7 @@ Esta tarea combinó los ejercicios anteriores. Se creó un script simple para mo
 
 El script del Espartano se modificó para que, en lugar de ejecutarse una vez, persiga al objetivo continuamente en cada `Update`. Además, se añadió una función para que, al pulsar la barra espaciadora, la variable `velocidad` del personaje aumente, permitiéndole acelerar.
 
-_(Aquí iría gif6: Se muestra en ejecución al espartano siguiendo el cubo moviéndose.)_
+![gif6](https://github.com/user-attachments/assets/5a2f028b-0620-43ea-95a4-e4e94509c8f4)
 
 ## Tarea 6: Experimentos (Espacio Local vs. Mundial)
 
@@ -68,8 +67,7 @@ Este ejercicio fue crucial para entender _por qué_ el script de persecución de
     
 -   **Prueba 6.c (LookAt + Dirección Mundial):** Esta es la solución correcta. El script gira al personaje (`LookAt`) y aplica el vector de dirección normalizado usando `Space.World`. Esto funciona porque el movimiento se calcula en las coordenadas del mundo, independientemente de la rotación local del personaje.
     
-
-_(Aquí iría gif7: Se muestra lo de la rotación en lo de world con la dirección normalizada.)_
+![gif7](https://github.com/user-attachments/assets/bb10f705-a706-4209-b2fc-e9114931857e)
 
 ## Tarea 7: Evitar el "Jittering" (Vibración)
 
@@ -77,7 +75,7 @@ Se solucionó el problema del "temblor" (jittering) que ocurre cuando el persona
 
 El documento proponía dos soluciones. La implementada fue comprobar la magnitud de la dirección (`direccion.magnitude`). El movimiento y el giro solo se ejecutan si la distancia al objetivo es mayor que una variable pública de "precisión" o tolerancia (ej. 0.5 unidades).
 
-_(Aquí iría gif8: Se muestra lo del arreglo del jittering pero solo con el script de lo de la magnitud.)_
+![gif8](https://github.com/user-attachments/assets/cda19c47-d933-4282-a3d5-f97fe9b52ca4)
 
 ## Tarea 8: Rotación Suave (Slerp)
 
@@ -85,14 +83,14 @@ Para que el giro del Espartano no fuera instantáneo y brusco (causado por `Look
 
 En lugar de girar de golpe, el script ahora calcula la rotación deseada y usa `Slerp` para interpolar suavemente desde la rotación actual hasta la rotación objetivo a lo largo de varios fotogramas, controlado por una nueva variable `velocidadGiro`.
 
-_(Aquí iría gif9: Se muestra el resultado de lo del Quaternion.Slerp.)_
+![gif9](https://github.com/user-attachments/assets/157de3a5-b5a6-4a0c-98fe-0cd0ad4f9430)
 
 ## Tarea 10: Sistema Básico de Waypoints
 
 La tarea final consistió en crear un circuito de patrulla. Se crearon varios objetos 3D en la escena y se les asignó la etiqueta "waypoint".
 
-_(Aquí iría img2: Se muestra el script final en el inspector, con las variables y los waypoints añadidos.)_
+<img width="577" height="406" alt="img2" src="https://github.com/user-attachments/assets/ba7ab158-61ec-44a5-b1b3-8511645d9620" />
 
 El script del Espartano se modificó para que acepte una colección (un array) de estos `Transform` (waypoints). El personaje utiliza la lógica de persecución suave (de las tareas 7 y 8) para moverse hacia el primer punto. Una vez que llega, actualiza su objetivo al siguiente punto de la lista, y así sucesivamente, creando una patrulla infinita.
 
-_(Aquí iría gif10: Se muestra el resultado con el circuito final.)
+![gif10](https://github.com/user-attachments/assets/1d06e476-cae4-4fdb-bc2d-1d4e7c1bbe6c)
